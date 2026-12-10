@@ -219,8 +219,8 @@ const gifts = [
 ["Algo que me nace decirte","[[MOMENTOS]]Hay cosas pequeñas...\nTe dejé tres pensamientos para descubrir de a uno, sin apuro.\nTus historias::Me gusta cuando me compartís pedacitos de tu día, incluso esas cosas que parecen insignificantes.\nNuestras tonterías::Es bonito poder pasar de una conversación cualquiera a una que termina sacándome una sonrisa.\nConocerte::Me gusta descubrir poco a poco quién sos, tus gustos, tus ocurrencias y esas pequeñas cosas que te hacen ser vos.\nY ojalá sigamos acumulando momentos así.\nUn pensamiento que quería regalarte hoy ♡","Día 8 · Un pensamiento"],
 // DÍA 9: el ramo va incluido dentro de este archivo (EMBEDS.ramo); el botón lo abre con [[EMBED:Texto del botón|ramo]].
 ["Un arreglo especial para vos","Preparé un detalle especial para vos. Abrí esta sorpresa con cariño. 🌷\n\n[[EMBED:Ver tu arreglo especial|ramo]]","Día 9 · Un arreglo especial"],
-// DÍA 10: personaliza la pregunta para iniciar una conversación.
-["Una pregunta bonita","Si pudieras regalarte un día perfecto, sin pendientes ni obligaciones, ¿cómo sería? ¿A dónde irías, qué comerías y con quién te gustaría compartirlo? Me gustaría conocer tu respuesta.","Día 10 · Para conversar"],
+// DÍA 10: jardín interactivo de lirios, autónomo dentro de la tarjeta.
+["Para la niña de mis delirios","[[GARDEN]]","Día 10 · Un jardín de lirios"],
 // DÍA 11: el JPEG local se muestra aquí; reemplaza la ruta si cambias el nombre o la ubicación de la foto.
 ["Un recuerdo juntos ","Esta foto es una de las primeras que tenemos juntos, es  para recordarte que no hace falta que todos los días sean extraordinarios. A veces un café rico, una canción bonita, una conversación tranquila o un ratito de paz ya hacen que el día valga la pena.\n\n[[IMAGE:Postal del día 11|imagenes/dia%2011.jpeg]]","Día 11 · Postal"],
 // DÍA 12: escribe el postre que quieres compartir; puedes poner enlace a receta con [[LINK:Ver receta|https://...]].
@@ -320,12 +320,12 @@ const opened=()=>{try{return JSON.parse(localStorage.getItem('eboni-advent-opene
    ║  ⚠ ANTES DE ENVIARLO A EBONI: previewAll debe estar en false.              ║
    ╚══════════════════════════════════════════════════════════════════════════╝ */
 const startDate=new Date(2026,11,1);   // ◄◄◄ FECHA del día 1
-const previewAll=true;                // ◄◄◄ INTERRUPTOR true / false
+const previewAll=false;                // ◄◄◄ INTERRUPTOR true / false
 const elapsedDays=()=>{const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),f=new Date(startDate.getFullYear(),startDate.getMonth(),startDate.getDate());return Math.floor((t-f)/86400000)+1};
 const available=day=>previewAll||elapsedDays()>=day; // ◄◄◄ aquí actúa previewAll (true = todo abierto; false = por fecha)
 
 function render(){
- grid.innerHTML='';
+ grid.innerHTML='';  
  const done=opened();
  gifts.forEach((g,i)=>{
   const day=i+1,ok=available(day),was=done.includes(day);
@@ -383,12 +383,36 @@ function buildMomentos(body,text){
  }
  intro();
 }
+/* ---------- DÍA 10 · jardín de partículas autónomo y táctil ---------- */
+function buildLilyGarden(body){
+ const words=['Admiración','Ternura','Paciencia','Esperanza','Cariño'];
+ const lines=['Me gusta la forma única en que mirás el mundo.','Hay una dulzura en vos que vuelve más amable cualquier día.','Lo bonito también sabe crecer sin apuro.','A veces basta una pequeña luz para seguir floreciendo.','Qué suerte poder compartirte este detalle, con cariño.'];
+ const css=document.createElement('style');css.textContent=`.panel.garden-panel{width:min(900px,100%);padding:22px 18px 18px;border:1px solid #bd8cab;background:#080d20;color:#f7ecf7;overflow:hidden}.garden{position:relative;min-height:min(76vh,720px);height:72vh;max-height:760px;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse at 50% 92%,#20244a 0%,#11162f 38%,#080d20 75%);font:400 16px/1.45 Georgia,serif;color:#f7ecf7}.garden canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}.garden-copy{position:absolute;z-index:2;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;background:linear-gradient(180deg,#080d2033,#080d2066)}.garden-copy h3{font:500 clamp(24px,5vw,38px)/1.2 Georgia,serif;margin:0 0 12px;color:#fff1fa}.garden-copy p{max-width:440px;margin:0 0 20px;color:#e4d5ec;font-size:clamp(15px,3.5vw,18px)}.garden-btn{border:1px solid #dbb9cf;background:#291a39;color:#fff7fb;border-radius:30px;padding:11px 22px;font:inherit;cursor:pointer;box-shadow:0 0 24px #d989cb33}.garden-btn:hover{background:#432749}.garden-top{position:absolute;z-index:2;top:14px;left:0;right:0;text-align:center;pointer-events:none;color:#ead9ec;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 8px #000}.garden-label{position:absolute;z-index:2;bottom:18px;left:12px;right:12px;text-align:center;color:#f2dfef;text-shadow:0 2px 10px #000;pointer-events:none}.garden-letter{max-width:550px;max-height:90%;overflow:auto;background:#fff8ee;color:#49333d;padding:clamp(20px,5vw,42px);border:1px solid #e4c995;box-shadow:0 15px 60px #0009;text-align:left;font:500 clamp(16px,3vw,20px)/1.65 Georgia,serif;white-space:pre-line}.garden-letter strong{display:block;text-align:center;color:#803f66;font:italic 24px Georgia;margin-bottom:18px}.garden-panel .day,.garden-panel h2,.garden-panel .small,.garden-panel .actions{display:none}.garden-panel .garden-close{color:#fff;z-index:4}`;
+ document.head.querySelector('#gardenStyles')?.remove();css.id='gardenStyles';document.head.append(css);const panel=body.closest('.panel');panel.classList.add('garden-panel');panel.querySelector('.seal').style.display='none';panel.querySelector('.close').classList.add('garden-close');
+ const scene=document.createElement('div');scene.className='garden';scene.innerHTML='<canvas aria-label="Jardín animado de lirios luminosos" role="img"></canvas><div class="garden-top">Un jardín para Eboni</div><div class="garden-copy"><h3>Hay cosas bonitas que no necesitan explicarse, solamente sentirse...</h3><p>Un pequeño jardín para descubrir sin prisa.</p><button type="button" class="garden-btn">Descubrir mi regalo</button></div><div class="garden-label" aria-live="polite"></div>';body.append(scene);
+ const canvas=scene.querySelector('canvas'),ctx=canvas.getContext('2d'),copy=scene.querySelector('.garden-copy'),label=scene.querySelector('.garden-label');let w=0,h=0,dpr=1,mode='intro',selected=-1,seen=new Set(),raf=0,started=0,stars=[];const rand=(a,b)=>a+Math.random()*(b-a);
+ const resize=()=>{const r=scene.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(100,Math.floor(w*h/5000))},()=>({x:rand(0,w),y:rand(0,h),r:rand(.4,1.5),p:rand(0,7)}))};resize();const ro=new ResizeObserver(resize);ro.observe(scene);
+ const flowers=Array.from({length:5},(_,i)=>({x:(i+1)/6,y:.47+(i%2)*.08,phase:rand(0,7),scale:.7+(i%3)*.13,hue:[330,318,286,302,340][i]}));
+ function drawFlower(f,i,t){const x=f.x*w,y=f.y*h+(mode==='bloom'?Math.max(0,1-(t-started)/3800)*h*.24:0),s=Math.min(w/440,1.25)*f.scale*(w<540?.82:1),glow=selected===i?1.8:1;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.shadowBlur=15*glow;ctx.shadowColor=`hsla(${f.hue},85%,70%,.7)`;
+  // tallo y hojas hechos de puntos
+  for(let k=0;k<110;k++){const q=k/110, yy=105+q*185,xx=Math.sin(q*2.5+f.phase)*4;ctx.fillStyle=`rgba(${90+Math.random()*35|0},${205+Math.random()*40|0},${145+Math.random()*60|0},${.38+Math.random()*.55})`;ctx.beginPath();ctx.arc(xx,yy,rand(.6,1.5),0,Math.PI*2);ctx.fill()}
+  for(let side of [-1,1])for(let k=0;k<75;k++){let q=k/75,xx=side*q*72,yy=210-q*48+Math.sin(q*Math.PI)*14;ctx.fillStyle=`rgba(105,${190+Math.random()*55|0},135,${.4+Math.random()*.5})`;ctx.beginPath();ctx.arc(xx,yy,rand(.6,1.5),0,7);ctx.fill()}
+  for(let p=0;p<6;p++){const a=p*Math.PI/3-Math.PI/2,dx=Math.cos(a),dy=Math.sin(a);for(let k=0;k<225;k++){const q=Math.sqrt(Math.random()),rad=q*83,spread=(1-q)*24+2,xx=dx*rad+rand(-spread,spread),yy=dy*rad*.74+rand(-spread,spread);const light=52+Math.random()*30;ctx.fillStyle=`hsla(${f.hue+rand(-14,12)},${72+Math.random()*20}%,${light}%,${(.24+Math.random()*.68)*glow})`;ctx.beginPath();ctx.arc(xx,yy,rand(.55,1.65),0,7);ctx.fill()}}
+  for(let k=0;k<25;k++){ctx.fillStyle=`rgba(255,218,140,${rand(.45,1)})`;ctx.beginPath();ctx.arc(rand(-10,10),rand(-7,7),rand(.7,2),0,7);ctx.fill()}ctx.restore();return {x,y,s}}
+ function frame(t){if(!scene.isConnected)return;ctx.clearRect(0,0,w,h);for(const st of stars){const a=.25+.65*(.5+.5*Math.sin(t*.001+st.p));ctx.fillStyle=`rgba(224,207,255,${a})`;ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,7);ctx.fill()}flowers.forEach((f,i)=>{f.phase+=.006;drawFlower(f,i,t)});if(mode==='bloom'&&t-started>4500){mode='garden';copy.style.display='none';label.textContent='Algunas cosas simplemente merecen florecer a su propio tiempo. Tocá cada lirio para descubrir su significado.'}raf=requestAnimationFrame(frame)}
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
+ copy.querySelector('button').onclick=()=>{mode='bloom';started=performance.now();copy.innerHTML='<h3>Un primer lirio encuentra su luz</h3><p>Todo lo hermoso puede tomarse su tiempo.</p>'};
+ canvas.addEventListener('click',e=>{if(!['garden','note','finale'].includes(mode))return;const r=canvas.getBoundingClientRect(),px=(e.clientX-r.left)/w;let i=Math.max(0,Math.min(4,Math.floor(px*5)));selected=i;seen.add(i);mode='note';label.textContent=words[i]+' · '+lines[i];if(seen.size===5&&!scene.querySelector('.all-seen')){const b=document.createElement('button');b.className='garden-btn all-seen';b.textContent='Leer una carta';b.style.cssText='position:absolute;z-index:3;bottom:58px;left:50%;transform:translateX(-50%)';b.onclick=letter;scene.append(b)}});
+ function letter(){mode='letter';scene.querySelector('.all-seen')?.remove();const card=document.createElement('div');card.className='garden-copy';card.innerHTML='<article class="garden-letter"><strong>Para la niña de mis delirios</strong>No quiero convencerte de que las cosas pueden ser diferentes, ni pedirte que olvides aquello que alguna vez te hizo daño.\n\nSolo quiero que sepas que hay cosas que merecen construirse sin prisa, que la confianza se demuestra con hechos y que lo bonito no debería sentirse como una obligación.\n\nNo sé cuántas flores nos quedan por descubrir, ni cuántas historias nos esperan, pero me gusta la idea de seguir encontrando pequeños motivos para sonreír.\n\nY si algo deseo, es que nunca tengas que dejar de ser tú para sentirte querida.\n\nCon cariño,\nFrisley ❤️</article><button type="button" class="garden-btn">Volver al jardín</button>';scene.append(card);card.querySelector('button').onclick=()=>{card.remove();mode='finale';label.textContent='Que nunca te falten motivos para florecer, Eboni. · Día 10 · 24 días, 24 motivos para sonreír';flowers.forEach((f,i)=>{selected=i})}}
+}
 function renderGiftBody(text){
  rvT.forEach(clearTimeout);rvT=[];
+ const body=document.getElementById('modalBody');
+ body.replaceChildren();
+ if(text==='[[GARDEN]]'){buildLilyGarden(body);return}
  const lead=text.match(/^(?:\[\[(?:REVEAL|DECO|MOMENTOS)\]\])+/);let reveal=false,deco=false,mom=false;
  if(lead){reveal=lead[0].includes('REVEAL');deco=lead[0].includes('DECO');mom=lead[0].includes('MOMENTOS');text=text.slice(lead[0].length)}
  document.querySelector('.panel').classList.toggle('deco',deco);document.querySelector('.panel').classList.toggle('exp',mom);
- const body=document.getElementById('modalBody');body.replaceChildren();
  if(mom){buildMomentos(body,text);return}
  const tag=/\[\[(LINK|IMAGE|AUDIO|VIDEO|EMBED|ZOOM):([^\]]+)\]\]/g;let last=0,m;
  while((m=tag.exec(text))){body.append(document.createTextNode(text.slice(last,m.index)));const parts=m[2].split('|').map(x=>x.trim()),url=parts[parts.length-1];
@@ -403,7 +427,7 @@ function renderGiftBody(text){
  for(const node of [...body.childNodes])if(node.nodeType===Node.TEXT_NODE&&node.textContent.includes('\n')){const frag=document.createDocumentFragment(),lines=node.textContent.split('\n');lines.forEach((line,i)=>{if(i)frag.append(document.createElement('br'));frag.append(document.createTextNode(line))});node.replaceWith(frag)}
  if(reveal)revealLines(body);
 }
-function show(i){current=i;const g=gifts[i];document.getElementById('modalDay').textContent=g[2];document.getElementById('modalTitle').textContent=g[0];renderGiftBody(g[1]);document.getElementById('modalExtra').textContent='Un detalle preparado con cariño, sin ninguna obligación de responder.';modal.classList.add('show');}
+function show(i){current=i;const panel=document.querySelector('.panel');panel.classList.remove('garden-panel');panel.querySelector('.seal').style.display='';panel.querySelector('.close').classList.remove('garden-close');document.getElementById('gardenStyles')?.remove();const g=gifts[i];document.getElementById('modalDay').textContent=g[2];document.getElementById('modalTitle').textContent=g[0];renderGiftBody(g[1]);document.getElementById('modalExtra').textContent='Un detalle preparado con cariño, sin ninguna obligación de responder.';modal.classList.add('show');}
 function close(){rvT.forEach(clearTimeout);rvT=[];modal.classList.remove('show')}
 document.getElementById('closeBtn').onclick=close;
 document.getElementById('doneBtn').onclick=()=>{let a=opened();if(!a.includes(current+1))a.push(current+1);try{localStorage.setItem('eboni-advent-opened',JSON.stringify(a))}catch(e){}render();close()};
